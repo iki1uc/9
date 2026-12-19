@@ -1,0 +1,64 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DASH SCREEN · alles zum Allem</title>
+<style>body{background:#03050c;color:#e8ecf1;font:15px ui-monospace,Consolas,monospace;margin:0;padding:12px}
+header{position:sticky;top:0;background:#03050c;border-bottom:2px solid #ffd11a;padding:10px 0;z-index:9}
+button{background:#111;color:#4ade80;border:1px solid #4ade80;border-radius:8px;padding:10px 12px;font:inherit;margin:3px;cursor:pointer}button.on{background:#ffd11a;color:#000;border-color:#ffd11a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:10px}
+.card{border:1px solid #26382b;border-radius:10px;padding:12px;background:#0f1612}.card h2{color:#35e6ff;font-size:15px;margin:0 0 8px}
+.big{font-size:36px;color:#ffd11a}.dim{color:#8a95ab}.cyan{color:#35e6ff}.gold{color:#ffd11a}</style></head><body>
+<header><b class="gold">⌂ HOME 40</b> · SAM · <span id="ort" class="cyan">ORT: DASH</span> · <span id="halt" class="gold">HALT = ZIEL</span>
+<div class="dim">zeigen · ordnen · halten · ADD / MORE · NIE DELETE · 1 Klick = 1 Schritt</div></header>
+
+<div class="grid">
+<section class="card"><h2>KETTE ÷3 · bis 729 wählbar</h2><div id="kette"></div><div class="big" id="kw">81</div><div id="kt"></div>
+<button id="runter">÷3</button><button id="hoch">×3</button></section>
+
+<section class="card"><h2>SPIEGEL · bis 720° getrennt</h2><div id="grad"></div><div class="big" id="gw">0°</div><div id="gt">H-Q · B-D · T-F</div></section>
+
+<section class="card"><h2>WELTEN · 1 Symbol = 1 Funktion</h2>
+<div>§ ordnung · README + teleport.log</div><div>~ chaos · Zeuge, ALT bleibt</div><div>% werkzeug · Logik auf Logik</div>
+<div>° konstellation · Krone / 000-root</div><div>² element2u · Zeugen-Log</div><div>³ pumpe_pipeline · Ice+Fire, nur einmal</div></section>
+
+<section class="card"><h2>DATEIEN · alles</h2><div id="dateien"></div><div class="dim" id="dinfo">wählbar, nichts löschen</div></section>
+
+<section class="card"><h2>ANZEICHEN · nicht Beweis</h2><div style="font-size:22px">( OH ) ( HA ) ( HÄ ) ( ÄH )</div>
+<div>o.ha = zeigen + Anzeichen</div><div class="dim">Anzeichen bleibt Anzeichen. Zeuge bleibt Zeuge.</div></section>
+
+<section class="card"><h2>KARUSSELL · INDEX 9=3×3</h2>
+<div>HOME q.y.x WACKELT · BIOS-INDEX STEHT · so.u.so STEHT</div>
+<div>ORT D:\9 Pentagramm STEHT · COMMAND.ER WACKELT · Würfel-Raum STEHT</div>
+<div>PRÜF HDF·UWE·AUA STEHT · nanoWÜRFEL STEHT · ALLIN1·NC STEHT</div>
+<div class="gold">7 STEHT · 2 WACKELT · 0 FÄLLT · GESAMT STEHT</div>
+<div class="dim">Ampel nur aus Tests, nicht Behauptung. Im Browser gesehen: keine Seite. MITTE 41 gold Mitte. STUDIER setzt du selbst.</div></section>
+<section class="card"><h2>KONSTELLATION · ³ ² § ° % ~ &lt; &gt; = )( ?</h2>
+<div>11 Zeichen = 11 Regeln, durchgesetzt. Lesart ist meine.</div>
+<div>§1 ±40 HOME · §2 MITTE 41 fest, keinem Punkt · §3 Mystery offen</div>
+<div>§4 Zeuge-Kette · §5 Summe 100% · §6 f(f(x))=f(x) · §7 &lt;41 · §8 Name=Funktion</div>
+<div>DREIECK 33/66/99: 66→40, 99→40 gedeckelt, gemeldet</div>
+<div class="gold">LÜCKE: DREH_ZENTRUM 66 keine eigene Regel. drehe() um 0,0,0, nicht um 66.</div></section>
+<section class="card"><h2>STAND</h2><div id="stand">LÄUFT</div><button id="haltBtn">HALT umschalten</button>
+<pre id="log"></pre></section>
+</div>
+<script>
+const K=[[729,"Korridor/Dach, nie darin arbeiten"],[243,"Analyse"],[81,"Raum, Arbeit hier"],[27,"Gate/Ordnung"],[9,"Richtung"],[3,"Linie/Würde"],[1,"Punkt/Sein · HALT"]];
+let i=2;const L=[];
+function log(m){L.push(m);document.getElementById('log').textContent=L.slice(-8).join("\n")}
+function zeig(){kw.textContent=K[i][0];kt.textContent=K[i][1];ort.textContent="ORT: KETTE "+K[i][0];
+ document.querySelectorAll('#kette button').forEach((b,j)=>b.classList.toggle('on',j===i));log("KETTE "+K[i][0])}
+K.forEach((k,j)=>{let b=document.createElement('button');b.textContent=k[0];b.onclick=()=>{i=j;zeig()};kette.appendChild(b)});
+runter.onclick=()=>{if(i<6)i++;zeig()};hoch.onclick=()=>{if(i>0)i--;zeig()};
+[0,90,180,270,360,540,720].forEach(g=>{let b=document.createElement('button');b.textContent=g+"°";
+ b.onclick=()=>{gw.textContent=g+"°";gt.textContent=g===720?"SPIEGEL VOLL · H-Q B-D T-F":g+"° gedreht";log("SPIEGEL "+g)};grad.appendChild(b)});
+["o.ha","6.html","81.html","729.html","au.a.html","ba.sic.html","borg.en.html","jack.gen.u.html","rhy.tm.html","sam.html"]
+.forEach(f=>{let b=document.createElement('button');b.textContent="📝 "+f;
+ b.onclick=()=>{dinfo.textContent=f+" · Zeuge, Inhalt hier UNKNOWN bis hochgeladen";ort.textContent="ORT: "+f;log("DATEI "+f)};dateien.appendChild(b)});
+let h=false;haltBtn.onclick=()=>{h=!h;stand.textContent=h?"HALT = ZIEL":"LÄUFT";halt.textContent=h?"HALT = ZIEL":"LÄUFT";log(stand.textContent)};
+zeig();
+</script><section class="card"><h2>DACH ASCII</h2><div>werkzeug konstellation element2u pumpe_pipeline ordnung chaos</div><div>Zeichen nur Anzeige, zeichen.json · ? verboten Windows · %25 kodiert</div><div class="dim">Tests 44/44, 25 Seiten laden, Browser UNKNOWN. ALLES.zip 43 Dateien Zeuge.</div></section><section class="card"><h2>DREH_ZENTRUM 66 · Regel</h2><div>Zentrum 66 · Drehweg 9 → 3 → 81 wörtlich</div><div>drehe() um 66, nicht 0,0,0 · andere Konstellation-Form</div><div>~ = Balance · &lt; &gt; µ = drei Zeichen, mehr deuten</div><div>µ = Mikro / Maß, fein · &lt; &gt; Windows-Ordner verboten wie ?</div><div class="dim">pipeline/ ohne ² · ² nur element2u</div></section><section class="card"><h2>EYE · sam.html 100–132</h2>
+<div>100 HOME · 101 ORT · 102 MENÜS · 103 ZONEN · 104 SAUBERMANN · 105 KERN · 106 KOMPATIBILITÄT · 107 HALT</div>
+<div>108 HERZ/ZIEL · 109 TELEPORT · 110 SMART RECOVERY · 111 WEITER · 112 HW FAIL PUMPE · 113 SAM WERKZEUG</div>
+<div>114 COMMANDER · 115 243 AGENTS · 116 SAUBER WIN10 · 117 SPEED COMMANDER · 118 PUMP PIPELINE · 119 PATCH DISPATCH</div>
+<div>120 BEOS AMIGA UAE · 121 CLIP EBBE CYLINDER · 122 MYSTERY LINE WURZEL 9 · 123 ZEUGE DRINNE · 124 NC 36 MATRIX</div>
+<div>125 SO.U.SO V3 · 126 PYTON BEOS EDITOR · 127 TOOLOMAT QC · 128 TOOLOMAT QC SYNC · 130 ALGORITHMUS ATEM ATOM · 131 SAM MI KA DO · 132 HDF FINDER</div>
+<div class="gold">129 fehlt in Liste · UNKNOWN, nicht erfunden · 133 o.ha daneben</div>
+<div class="dim">VT323 eckig, Zonen HOME ORT KERN ALT HALT, 81→9→3→1, HOME40 MITTE41, EINSTEIGER49 EXPERTE71 NEIN vorausgewählt</div></section></body></html>
